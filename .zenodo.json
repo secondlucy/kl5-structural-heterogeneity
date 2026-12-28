@@ -1,0 +1,24 @@
+{
+  "title": "Within-grade structural heterogeneity of Kellgren–Lawrence grades 2 and 3 in knee osteoarthritis: a sign-level analysis",
+  "description": "De-identified derived data tables, scoring implementation, reproduction scripts and a one-command label-audit tool for the manuscript \"Within-grade structural heterogeneity of Kellgren–Lawrence grades 2 and 3 in knee osteoarthritis: a sign-level analysis\".\n\nContents: (1) data/signs_1041.csv - 1,041 knees with seven-sign vectors, composite score S, composite KL grade, structural pathway and primary evidence; (2) data/external_1004.csv - 1,004-knee external replication cohort; (3) data/oai_470.csv - 470 OAI re-readings; (4) data/cohort_1850.csv - 1,850-knee label table with patient-level split; (5) data/test_predictions_41runs.csv - 13-backbone, 41-run test predictions on the 304-image test set; (6) data/p0_test_probs_60runs.csv and results/p0_metrics_60runs.csv - 60-run same-label retraining probabilities and metrics; (7) src/kl5_score.py, src/reproduce.py and src/kl5_audit.py - scoring, reproduction and audit code; (8) docs/REPORTING_CHECKLIST.md - 12-item reporting checklist.\n\nRaw radiographs are not included because of patient privacy and institutional data-use agreements. Code is released under the MIT License; derived data tables are released under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Zhang, Xuesong"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "knee osteoarthritis",
+    "Kellgren-Lawrence grading",
+    "within-grade structural heterogeneity",
+    "structural pathway",
+    "deep learning evaluation",
+    "label quality",
+    "reproducibility"
+  ],
+  "notes": "Code: MIT License (LICENSE). De-identified derived data tables: CC BY 4.0 (DATA_LICENSE.md). Raw radiographs are not included; requests go to the corresponding author.",
+  "version": "1.1.2"
+}

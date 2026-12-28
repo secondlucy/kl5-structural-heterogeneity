@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use these data or code, please cite the associated manuscript and the archived release."
-title: "Within-grade structural heterogeneity of composite Kellgren-Lawrence grades and its implications for deep learning evaluation"
+title: "Within-grade structural heterogeneity of Kellgren–Lawrence grades 2 and 3 in knee osteoarthritis: a sign-level analysis"
 type: software
 authors:
   - family-names: "Zhang"
     given-names: "Xuesong"
+repository-code: "https://github.com/secondlucy/kl5-structural-heterogeneity"
 year: 2026
-version: "1.1.1"
+version: "1.1.2"
 license: "MIT"
 keywords:
   - knee osteoarthritis
