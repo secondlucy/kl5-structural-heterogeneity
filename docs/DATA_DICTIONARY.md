@@ -79,6 +79,29 @@ Valid unique images from the OAI-Stanford `kneeKL299` re-reading (25 uncertain a
 
 Models and seeds: NextViT, RepLKNet, HireMLP, VAN and VMamba each have seeds 0, 33, 50, 100 and 1024; the other eight backbones (ResNet50, RepVGG, RegNet, RepGhost, InceptionNeXt, Swin, ViT, MLP-Mixer) have seeds 0 and 33. Total 41 columns.
 
+## `p0_test_probs_60runs.csv` (9,180 rows x 11 columns)
+
+Per-image softmax probabilities for the P0 same-label retraining: 4 backbones x 3 losses x 5 seeds = 60 runs, 153 test images each. The test set is a patient-level 720/168/153 split of the 1,041 composite-KL knees (test class counts 7/15/73/44/14 for KL0-KL4).
+
+| Column | Meaning |
+|---|---|
+| `model` | Backbone: `nextvit`, `replknet`, `hiremlp`, `vmamba` |
+| `loss` | Loss: `ce`, `cbce` (class-balanced CE), `focal` |
+| `seed` | Random seed: 0, 33, 50, 100, 1024 |
+| `image_id` | Test-set K-code, joins `signs_1041.csv` (153 unique) |
+| `y_true` | Composite KL label (0-4) |
+| `p0`-`p4` | Softmax probability for each grade |
+| `pred` | Argmax predicted grade |
+
+## `p0_metrics_60runs.csv` (60 rows x 16 columns)
+
+| Column | Meaning |
+|---|---|
+| `model`, `loss`, `seed` | Run identifier |
+| `accuracy`, `macro_f1`, `qwk`, `mae`, `pm1` | Test metrics |
+| `kl0_recall`-`kl4_recall` | Per-class recall |
+| `best_epoch`, `minutes`, `tag` | Best epoch (selected on validation accuracy); training minutes; checkpoint rule (`best_by_acc`) |
+
 ## Coding rules
 
 The composite score and grade are implemented in `src/kl5_score.py`. In brief:

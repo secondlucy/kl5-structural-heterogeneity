@@ -33,3 +33,20 @@ The script reads only files under `data/` and writes `results/reproduced_numbers
 ## What `reproduce.py` does not recompute
 
 The script covers the main descriptive numbers and the 41-run QWK table. It does not rerun the patient-cluster bootstrap, the 400-draw rarefaction null distribution, or the paired t-tests/Bonferroni comparisons; those are reported in the manuscript and can be recomputed from the same CSV files with standard libraries. The `results/qwk_v4_5seed.json` file contains the original per-seed QWK values.
+
+## Label audit CLI
+
+`src/kl5_audit.py` recomputes `S`, the composite grade, pathway and primary evidence from the
+five ordinal signs, checks them against the stored columns, and writes the label-audit report
+(`audit_report.md`, `audit_report.json`, `path_spectrum.csv`, `same_score_pairs.csv`) plus a
+filled copy of the reporting checklist (`docs/REPORTING_CHECKLIST.md`).
+
+```bash
+python src/kl5_audit.py --input data/signs_1041.csv --out reports/main
+python src/kl5_audit.py --demo --out reports/demo
+python src/kl5_audit.py --selftest
+```
+
+## P0 same-label retraining (60 runs)
+
+`data/p0_test_probs_60runs.csv` stores per-image probabilities for 4 backbones x 3 losses x 5 seeds = 60 runs on the 153-image P0 test set; `results/p0_metrics_60runs.csv` stores the per-run metrics reported in the manuscript. Recomputing QWK and accuracy from `pred` reproduces `results/p0_metrics_60runs.csv` exactly (max abs difference < 1e-6).
