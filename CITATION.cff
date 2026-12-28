@@ -14,3 +14,7 @@ keywords:
   - Kellgren-Lawrence grading
   - structural heterogeneity
   - deep learning
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25714087
+    description: "Zenodo concept DOI (all versions); v1.1.2 version DOI: 10.5281/zenodo.25714088"

@@ -1,5 +1,7 @@
 # Within-grade structural heterogeneity of Kellgren–Lawrence grades 2 and 3 in knee osteoarthritis: a sign-level analysis
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25714087.svg)](https://doi.org/10.5281/zenodo.25714087)
+
 Data and analysis code for the manuscript *"Within-grade structural heterogeneity of Kellgren–Lawrence grades 2 and 3 in knee osteoarthritis: a sign-level analysis"*.
 
 The repository contains **de-identified derived data tables** (no radiographs, names, hospital IDs, or examination dates), the scoring implementation, and a single script that reproduces the headline numbers.
@@ -78,4 +80,4 @@ Before making this repository public, confirm that the institutional data-use ag
 
 ## Status
 
-Version 1.1.2, 2026-12-28: added the label-audit CLI, the reporting checklist, a synthetic demo table, and the 60-run P0 same-label retraining predictions and metrics. A Zenodo DOI and the final author list will be added after the first public release.
+Version 1.1.2, 2026-12-28: added the label-audit CLI, the reporting checklist, a synthetic demo table, and the 60-run P0 same-label retraining predictions and metrics. Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 version DOI 10.5281/zenodo.25714088). The final author list will be added in a later release.
