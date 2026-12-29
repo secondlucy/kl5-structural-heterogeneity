@@ -102,6 +102,30 @@ Per-image softmax probabilities for the P0 same-label retraining: 4 backbones x 
 | `kl0_recall`-`kl4_recall` | Per-class recall |
 | `best_epoch`, `minutes`, `tag` | Best epoch (selected on validation accuracy); training minutes; checkpoint rule (`best_by_acc`) |
 
+## `p1_test_probs_85runs.csv` (13,005 rows x 11 columns)
+
+Per-image softmax probabilities for the 85 CE runs: 13 from-scratch backbones x 5 seeds (65) and 4 ImageNet-pretrained backbones x 5 seeds (20), 153 test images each. The test set is the patient-level 720/168/153 split of the 1,041 composite-KL knees (test class counts 7/15/73/44/14 for KL0-KL4).
+
+| Column | Meaning |
+|---|---|
+| `group` | `scratch` (from-scratch) or `pretrain` (ImageNet-pretrained) |
+| `model` | Backbone: nextvit, replknet, hiremlp, vmamba, van, repvgg, resnet50, repghost, inceptionnext, swin, regnet, mlp_mixer, vit (scratch); resnet50, convnext_tiny, efficientnet_b0, swin_t (pretrain) |
+| `seed` | Random seed: 0, 33, 50, 100, 1024 |
+| `image_id` | Test-set K-code, joins `signs_1041.csv` (153 unique) |
+| `y_true` | Composite KL label (0-4) |
+| `p0`-`p4` | Softmax probability for each grade |
+| `pred` | Argmax predicted grade |
+
+## `p1_metrics_85runs.csv` (85 rows x 17 columns)
+
+| Column | Meaning |
+|---|---|
+| `group`, `model`, `loss`, `seed` | Run identifier (`loss` is `ce` for all 85 runs) |
+| `accuracy`, `macro_f1`, `qwk`, `mae`, `pm1` | Test metrics |
+| `kl0_recall`-`kl4_recall` | Per-class recall |
+| `best_epoch`, `minutes` | Best epoch (selected on validation accuracy) and training minutes |
+| `params_M` | Parameter count in millions (empty for the 20 runs reused from the P0 60-run set) |
+
 ## Coding rules
 
 The composite score and grade are implemented in `src/kl5_score.py`. In brief:

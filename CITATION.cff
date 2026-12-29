@@ -7,7 +7,7 @@ authors:
     given-names: "Xuesong"
 repository-code: "https://github.com/secondlucy/kl5-structural-heterogeneity"
 year: 2026
-version: "1.1.2"
+version: "1.2.0"
 license: "MIT"
 keywords:
   - knee osteoarthritis

@@ -17,12 +17,14 @@ The repository contains **de-identified derived data tables** (no radiographs, n
 | `data/oai_blind_repeats_15.csv` | 15 blind repeat pairs (first vs repeat ratings) |
 | `data/test_predictions_41runs.csv` | Per-image predictions on the 304-image test set for 13 backbones × seeds (41 model-seed runs) |
 | `data/p0_test_probs_60runs.csv` | Per-image softmax probabilities on the 153-image P0 test set for 4 backbones × 3 losses × 5 seeds (60 runs; same-label retraining) |
+| `data/p1_test_probs_85runs.csv` | Per-image softmax probabilities on the 153-image test set for 13 from-scratch backbones × 5 seeds (65) and 4 ImageNet-pretrained backbones × 5 seeds (20): 85 CE runs |
 | `src/kl5_score.py` | Reference implementation of the composite score, grade, pathway, primary evidence and same-score statistics |
 | `src/reproduce.py` | Recomputes the headline numbers from `data/` and writes `results/reproduced_numbers.json` |
 | `results/qwk_v4_5seed.csv` / `.json` | Per-seed and summary QWK for all 41 model-seed runs |
 | `results/path_spectrum_1041.csv` | Grade-level pathway spectrum |
 | `results/backbone_summary_41runs.csv` | Model-level summary (mean accuracy, QWK, SD, MAE, ±1, KL1 recall) |
 | `results/p0_metrics_60runs.csv` | Per-run test metrics (accuracy, macro-F1, QWK, MAE, ±1, per-class recall) for the 60 P0 runs |
+| `results/p1_metrics_85runs.csv` | Per-run test metrics for the 85 from-scratch and ImageNet-pretrained runs |
 | `docs/DATA_DICTIONARY.md` | Column definitions and coding rules |
 | `docs/REPRODUCIBILITY.md` | How each headline number is obtained |
 | `src/kl5_audit.py` | One-command label audit: five signs -> grade, pathway, same-score distance, filled reporting checklist |
@@ -65,6 +67,10 @@ distance, filled reporting checklist), `audit_report.json`, `path_spectrum.csv` 
 
 `data/p0_test_probs_60runs.csv` holds the 60 model-seed runs (NextViT, RepLKNet, HireMLP and VMamba x CE, CB-CE and Focal x seeds 0, 33, 50, 100, 1024) trained on the 1,041 composite-KL labels with a patient-level 720/168/153 split. Columns: `model`, `loss`, `seed`, `image_id` (K-code, joins `signs_1041.csv`), `y_true`, `p0`-`p4`, `pred`. `results/p0_metrics_60runs.csv` gives the per-run test metrics; QWK and accuracy recomputed from `pred` match the stored metrics exactly.
 
+## From-scratch and ImageNet-pretrained backbones (85 runs)
+
+`data/p1_test_probs_85runs.csv` holds the 85 CE model-seed runs on the same 153-image test set (720/168/153 patient-level split of the 1,041 composite-KL knees): 13 from-scratch backbones x 5 seeds = 65 runs (`group = scratch`: NextViT, RepLKNet, HireMLP, VMamba, VAN, RepVGG, ResNet50, RepGhostNet, InceptionNeXt, Swin-T, RegNet, MLP-Mixer, ViT) and 4 ImageNet-pretrained backbones x 5 seeds = 20 runs (`group = pretrain`: ResNet50, ConvNeXt-Tiny, EfficientNet-B0, Swin-T). Columns: `group`, `model`, `seed`, `image_id` (K-code, joins `signs_1041.csv`), `y_true`, `p0`-`p4`, `pred`. `results/p1_metrics_85runs.csv` gives per-run accuracy, macro-F1, QWK, MAE, +/-1, per-class recall, best epoch, training minutes and parameter count (runs reused from the P0 60-run set have empty `params_M`). QWK and accuracy recomputed from `pred` match the stored metrics exactly.
+
 ## Data availability and privacy
 
 - **Raw radiographs are not included.** They are held by the participating hospitals and cannot be released because of patient privacy and institutional data-use agreements. Access requires ethics approval and a signed data-use agreement; requests should go to the corresponding author.
@@ -80,4 +86,4 @@ Before making this repository public, confirm that the institutional data-use ag
 
 ## Status
 
-Version 1.1.2, 2026-12-28: added the label-audit CLI, the reporting checklist, a synthetic demo table, and the 60-run P0 same-label retraining predictions and metrics. Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 version DOI 10.5281/zenodo.25714088). The final author list will be added in a later release.
+Version 1.2.0, 2026-12-29: added the 85-run from-scratch and ImageNet-pretrained test probabilities and metrics (`data/p1_test_probs_85runs.csv`, `results/p1_metrics_85runs.csv`). Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 version DOI 10.5281/zenodo.25714088). The final author list will be added in a later release.

@@ -50,3 +50,7 @@ python src/kl5_audit.py --selftest
 ## P0 same-label retraining (60 runs)
 
 `data/p0_test_probs_60runs.csv` stores per-image probabilities for 4 backbones x 3 losses x 5 seeds = 60 runs on the 153-image P0 test set; `results/p0_metrics_60runs.csv` stores the per-run metrics reported in the manuscript. Recomputing QWK and accuracy from `pred` reproduces `results/p0_metrics_60runs.csv` exactly (max abs difference < 1e-6).
+
+## P1 from-scratch and ImageNet-pretrained backbones (85 runs)
+
+`data/p1_test_probs_85runs.csv` stores per-image probabilities for 13 from-scratch backbones x 5 seeds (65 runs) and 4 ImageNet-pretrained backbones x 5 seeds (20 runs) on the 153-image test set; `results/p1_metrics_85runs.csv` stores the per-run metrics. Recomputing QWK and accuracy from `pred` reproduces `results/p1_metrics_85runs.csv` exactly (max abs difference < 1e-6); all 153 `image_id` values are present in `signs_1041.csv` and `y_true` matches `kl_synthetic`.
