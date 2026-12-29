@@ -86,4 +86,4 @@ Before making this repository public, confirm that the institutional data-use ag
 
 ## Status
 
-Version 1.2.0, 2026-12-29: added the 85-run from-scratch and ImageNet-pretrained test probabilities and metrics (`data/p1_test_probs_85runs.csv`, `results/p1_metrics_85runs.csv`). Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 version DOI 10.5281/zenodo.25714088). The final author list will be added in a later release.
+Version 1.2.0, 2026-12-29: added the 85-run from-scratch and ImageNet-pretrained test probabilities and metrics (`data/p1_test_probs_85runs.csv`, `results/p1_metrics_85runs.csv`). Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 version DOI 10.5281/zenodo.25714088; v1.2.0 version DOI 10.5281/zenodo.25747487). The final author list will be added in a later release.
