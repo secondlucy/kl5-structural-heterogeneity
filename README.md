@@ -86,4 +86,4 @@ Before making this repository public, confirm that the institutional data-use ag
 
 ## Status
 
-Version 1.3.0, 2026-12-31: added the six manuscript figures (`figures/`, H1-H6; 600 dpi PNG plus editable SVG). Version 1.2.0, 2026-12-29: added the 85-run from-scratch and ImageNet-pretrained test probabilities and metrics (`data/p1_test_probs_85runs.csv`, `results/p1_metrics_85runs.csv`). Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 version DOI 10.5281/zenodo.25714088; v1.2.0 version DOI 10.5281/zenodo.25747487). The final author list will be added in a later release.
+Version 1.3.0, 2026-12-31: added the six manuscript figures (`figures/`, H1-H6; 600 dpi PNG plus editable SVG). Version 1.2.0, 2026-12-29: added the 85-run from-scratch and ImageNet-pretrained test probabilities and metrics (`data/p1_test_probs_85runs.csv`, `results/p1_metrics_85runs.csv`). Archived on Zenodo: concept DOI 10.5281/zenodo.25714087 (v1.1.2 10.5281/zenodo.25714088; v1.2.0 10.5281/zenodo.25747487; v1.3.0 10.5281/zenodo.25835995). The final author list will be added in a later release.
