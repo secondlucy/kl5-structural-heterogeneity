@@ -20,5 +20,5 @@
     "reproducibility"
   ],
   "notes": "Code: MIT License (LICENSE). De-identified derived data tables: CC BY 4.0 (DATA_LICENSE.md). Raw radiographs are not included; requests go to the corresponding author.",
-  "version": "1.3.0"
+  "version": "1.4.0"
 }
